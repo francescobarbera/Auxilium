@@ -1,9 +1,8 @@
 import type { Entity } from "../../../core/entities-catalogue";
 import {
-	type Message,
 	isAssistantMessage,
-	isSystemMessage,
 	isUserMessage,
+	type Message,
 } from "../../../core/message";
 import "./blocks-list.css";
 
@@ -25,16 +24,10 @@ export const BlocksList = ({ blocks, entitiesCatalogue }: BlocksListProps) => (
 
 				const Component = entityFromCatalogue.component;
 
-				return <Component {...block} />;
+				return <Component key={block.content} {...block} />;
 			}
 
 			return null;
-
-			// if (block.type === "plain_text") {
-			//     return <MessageComponent message={block} />;
-			// } else if (block.type === "todos") {
-			//     return <CardsList CardComponent={Todo} data={block.content} />;
-			// }
 		})}
 	</div>
 );

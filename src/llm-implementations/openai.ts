@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import type { LLMInterface } from "../core/llm-interface";
-import { type Message, isSystemMessage, isUserMessage } from "../core/message";
+import { isSystemMessage, isUserMessage, type Message } from "../core/message";
 
 export class OpenAIImplementation implements LLMInterface {
 	private openai: OpenAI;
@@ -15,7 +15,7 @@ export class OpenAIImplementation implements LLMInterface {
 	async generateResponse(messages: Message[]): Promise<string> {
 		try {
 			const completion = await this.openai.chat.completions.create({
-				messages: messages.map((message, index) => ({
+				messages: messages.map((message, _index) => ({
 					role: isSystemMessage(message)
 						? "system"
 						: isUserMessage(message)

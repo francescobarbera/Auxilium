@@ -1,12 +1,7 @@
 import { useCallback, useState } from "react";
 import type { Entity } from "../../core/entities-catalogue";
 import type { LLMInterface } from "../../core/llm-interface";
-import {
-	AssistantMessage,
-	type Message,
-	type SystemMessage,
-	type UserMessage,
-} from "../../core/message";
+import type { Message, SystemMessage, UserMessage } from "../../core/message";
 
 const getInitialContext = (entitiesDescriptors: string[]): SystemMessage => {
 	return {

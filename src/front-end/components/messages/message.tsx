@@ -2,8 +2,8 @@ import { PText } from "@porsche-design-system/components-react";
 import "./message.css";
 import {
 	type AssistantMessage,
-	type UserMessage,
 	isUserMessage,
+	type UserMessage,
 } from "../../../core/message";
 
 const HumanMessage = ({ message }: { message: string }) => (
